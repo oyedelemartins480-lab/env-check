@@ -1,0 +1,1 @@
+"""Catch missing environment variables."""

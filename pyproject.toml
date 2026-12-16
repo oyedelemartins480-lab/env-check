@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "env-check"
+version = "0.1.0"
+description = "Catch missing environment variables before your app does"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Martins Oyedele" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/oyedelemartins480-lab/env-check"
+
+[project.scripts]
+env-check = "env_check.cli:main"
+
+[tool.setuptools]
+packages = ["env_check"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
