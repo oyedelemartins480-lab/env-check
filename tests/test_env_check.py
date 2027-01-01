@@ -65,3 +65,8 @@ def test_write_example_then_ci_passes(project, capsys):
 def test_all_good(project):
     (project / ".env").write_text("SECRET_KEY=a\nDATABASE_URL=b\nVITE_API_URL=c\n")
     assert main([str(project)]) == 0
+
+
+def test_files_saved_with_a_bom_are_still_scanned(tmp_path):
+    (tmp_path / "app.py").write_text('import os\nos.environ["BOM_KEY"]\n', encoding="utf-8-sig")
+    assert set(scan(tmp_path)) == {"BOM_KEY"}

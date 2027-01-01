@@ -53,10 +53,10 @@ def scan(root: Path) -> dict[str, dict]:
             try:
                 if path.suffix == ".py":
                     visitor = _PythonVisitor()
-                    visitor.visit(ast.parse(path.read_text(encoding="utf-8")))
+                    visitor.visit(ast.parse(path.read_text(encoding="utf-8-sig")))
                     hits = visitor.found
                 elif path.suffix in JS_EXT:
-                    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                    for i, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
                         if not _JS_COMMENT.match(line):
                             for m in _JS.finditer(line):
                                 fallback = re.match(r"\s*(\|\||\?\?)", line[m.end():]) is not None
